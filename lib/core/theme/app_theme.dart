@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 class AppTheme {
   AppTheme._();
 
-  static const Color _seedColor = Color(0xFF1565C0);
+  static const Color _seedColor = Color.fromARGB(255, 0, 33, 71);
 
   /// Default Light Material 3 theme.
   static ThemeData get lightTheme => _buildTheme(Brightness.light);
@@ -23,6 +23,19 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      extensions: [
+        MarketColors(
+          positive: brightness == Brightness.light
+              ? const Color(0xFF15803D)
+              : const Color(0xFF4ADE80),
+          negative: brightness == Brightness.light
+              ? const Color(0xFFB91C1C)
+              : const Color(0xFFF87171),
+          reconnecting: brightness == Brightness.light
+              ? const Color(0xFFB45309)
+              : const Color(0xFFFBBF24),
+        ),
+      ],
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colorScheme.surface,
       appBarTheme: AppBarTheme(
@@ -59,6 +72,41 @@ class AppTheme {
           ),
         ),
       ),
+    );
+  }
+}
+
+class MarketColors extends ThemeExtension<MarketColors> {
+  const MarketColors({
+    required this.positive,
+    required this.negative,
+    required this.reconnecting,
+  });
+
+  final Color positive;
+  final Color negative;
+  final Color reconnecting;
+
+  @override
+  MarketColors copyWith({
+    Color? positive,
+    Color? negative,
+    Color? reconnecting,
+  }) {
+    return MarketColors(
+      positive: positive ?? this.positive,
+      negative: negative ?? this.negative,
+      reconnecting: reconnecting ?? this.reconnecting,
+    );
+  }
+
+  @override
+  MarketColors lerp(MarketColors? other, double t) {
+    if (other == null) return this;
+    return MarketColors(
+      positive: Color.lerp(positive, other.positive, t)!,
+      negative: Color.lerp(negative, other.negative, t)!,
+      reconnecting: Color.lerp(reconnecting, other.reconnecting, t)!,
     );
   }
 }

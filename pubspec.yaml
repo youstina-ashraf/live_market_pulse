@@ -1,4 +1,4 @@
-name: flutter_clean_starter
+name: live_market_pulse
 description: "Reusable Flutter Clean Architecture starter template with BLoC, GetIt, Dio, and progressive GitHub Actions CI/CD."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -40,6 +40,7 @@ dependencies:
   get_it: ^9.3.0
   dio: ^5.11.1
   material_ui: ^1.11.1
+  web_socket_channel: ^3.0.3
 
 dev_dependencies:
   flutter_test:
