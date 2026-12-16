@@ -1,5 +1,11 @@
 import 'package:get_it/get_it.dart';
 
+import '../../features/market/data/datasources/market_remote_datasource.dart';
+import '../../features/market/data/datasources/market_socket_datasource.dart';
+import '../../features/market/data/repositories/market_repository_impl.dart';
+import '../../features/market/domain/repositories/market_repository.dart';
+import '../../features/market/domain/usecases/get_initial_markets.dart';
+import '../../features/market/domain/usecases/watch_market_ticks.dart';
 import '../network/dio_client.dart';
 
 /// Global Service Locator instance shared across the application.
@@ -12,25 +18,26 @@ Future<void> init({String baseUrl = ''}) async {
   // ===========================================================================
   // Features
   // ===========================================================================
-  // Register each feature module below in isolated blocks to minimize merge
-  // conflicts across teammates. Follow this strict lifecycle convention:
-  //
-  //   // Feature: <FeatureName>
-  //   // BLoC / Cubit -> registerFactory (fresh instance per screen lifecycle)
-  //   // sl.registerFactory(() => SampleBloc(getSampleUseCase: sl()));
-  //   //
-  //   // UseCases -> registerLazySingleton
-  //   // sl.registerLazySingleton(() => GetSampleUseCase(sl()));
-  //   //
-  //   // Repository -> registerLazySingleton (bind abstract contract to impl)
-  //   // sl.registerLazySingleton<SampleRepository>(
-  //   //   () => SampleRepositoryImpl(remoteDataSource: sl()),
-  //   // );
-  //   //
-  //   // DataSources -> registerLazySingleton
-  //   // sl.registerLazySingleton<SampleRemoteDataSource>(
-  //   //   () => SampleRemoteDataSourceImpl(dioClient: sl()),
-  //   // );
+
+  // Feature: Market
+  if (!sl.isRegistered<MarketRepository>()) {
+    // UseCases
+    sl.registerLazySingleton(() => GetInitialMarkets(sl()));
+    sl.registerLazySingleton(() => WatchMarketTicks(sl()));
+
+    // Repository
+    sl.registerLazySingleton<MarketRepository>(
+      () => MarketRepositoryImpl(remoteDataSource: sl(), socketDataSource: sl()),
+    );
+
+    // DataSources
+    sl.registerLazySingleton<MarketRemoteDataSource>(
+      () => MarketRemoteDataSourceImpl(sl()),
+    );
+    sl.registerLazySingleton<MarketSocketDataSource>(
+      () => MarketSocketDataSourceImpl(),
+    );
+  }
 
   // ===========================================================================
   // Core
@@ -42,6 +49,4 @@ Future<void> init({String baseUrl = ''}) async {
   // ===========================================================================
   // External
   // ===========================================================================
-  // Register external SDKs or storage engines here (e.g., SharedPreferences,
-  // Hive boxes, Firebase instances).
 }
