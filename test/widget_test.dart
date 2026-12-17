@@ -8,11 +8,11 @@ import 'package:live_market_pulse/features/market/presentation/pages/market_page
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockCubit_ extends MockCubit<MarketState> implements MarketCubit {}
+class FakeMarketCubit extends MockCubit<MarketState> implements MarketCubit {}
 
 void main() {
   testWidgets('shows error message and retry button', (tester) async {
-    final cubit = MockCubit_();
+    final cubit = FakeMarketCubit();
     when(() => cubit.state).thenReturn(
       const MarketState(status: MarketStatus.error, errorMessage: 'boom'),
     );
