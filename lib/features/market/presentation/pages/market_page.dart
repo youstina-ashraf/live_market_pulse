@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:live_market_pulse/core/utils/responsive.dart';
 import 'package:live_market_pulse/features/market/presentation/cubit/market_cubit.dart';
 import 'package:live_market_pulse/features/market/presentation/cubit/market_state.dart';
+import 'package:live_market_pulse/features/market/presentation/widgets/connection_status_badge.dart';
 import 'package:live_market_pulse/features/market/presentation/widgets/market_asset_card.dart';
 import 'package:live_market_pulse/features/market/presentation/widgets/market_shimmer_list.dart';
 import 'package:material_ui/material_ui.dart';
@@ -83,7 +84,7 @@ class _MarketPageState extends State<MarketPage> {
         appBar: AppBar(
           title: const Text('Live Market Pulse'),
           actions: [
-            Center(child: Text(state.connection.name)),
+            Center(child: ConnectionStatusBadge(status: state.connection)),
             IconButton(
               onPressed: context.read<MarketCubit>().retry,
               icon: const Icon(Icons.refresh),
