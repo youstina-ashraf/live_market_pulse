@@ -41,19 +41,6 @@ class _MarketPageState extends State<MarketPage> {
     );
   }
 
-  Widget _message(String text, String button, VoidCallback onPressed) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text, textAlign: TextAlign.center),
-          const SizedBox(height: 8),
-          FilledButton(onPressed: onPressed, child: Text(button)),
-        ],
-      ),
-    );
-  }
-
   Widget _body(MarketState state) {
     final cubit = context.read<MarketCubit>();
     if (state.status == MarketStatus.initial ||
@@ -61,16 +48,24 @@ class _MarketPageState extends State<MarketPage> {
       return const MarketShimmerList();
     }
     if (state.status == MarketStatus.error) {
-      return _message(state.errorMessage, 'Retry', cubit.retry);
+      return MarketErrorView(message: state.errorMessage, onRetry: cubit.retry);
     }
     if (state.assets.isEmpty) {
-      return _message('No data', 'Refresh', cubit.retry);
+      return MarketEmptyView(
+        message: 'No data',
+        buttonLabel: 'Refresh',
+        onPressed: cubit.retry,
+      );
     }
     if (state.filteredAssets.isEmpty) {
-      return _message('No results', 'Clear Search', () {
-        _search.clear();
-        cubit.search('');
-      });
+      return MarketEmptyView(
+        message: 'No results',
+        buttonLabel: 'Clear Search',
+        onPressed: () {
+          _search.clear();
+          cubit.search('');
+        },
+      );
     }
     return ResponsiveLayout(
       mobile: (context) => _grid(state, 1),
