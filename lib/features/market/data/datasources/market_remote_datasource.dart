@@ -23,9 +23,7 @@ class MarketRemoteDataSourceImpl implements MarketRemoteDataSource {
         queryParameters: {'symbols': jsonEncode(MarketEndpoints.symbols)},
       );
       final assets = response.data!
-          .map(
-            (e) => MarketAssetModel.fromRestJson(e as Map<String, dynamic>),
-          )
+          .map((e) => MarketAssetModel.fromRestJson(e as Map<String, dynamic>))
           .toList();
       assets.sort(
         (a, b) => MarketEndpoints.symbols
