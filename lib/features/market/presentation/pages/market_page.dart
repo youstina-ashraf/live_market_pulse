@@ -4,6 +4,8 @@ import 'package:live_market_pulse/features/market/presentation/cubit/market_cubi
 import 'package:live_market_pulse/features/market/presentation/cubit/market_state.dart';
 import 'package:live_market_pulse/features/market/presentation/widgets/connection_status_badge.dart';
 import 'package:live_market_pulse/features/market/presentation/widgets/market_asset_card.dart';
+import 'package:live_market_pulse/features/market/presentation/widgets/market_empty_view.dart';
+import 'package:live_market_pulse/features/market/presentation/widgets/market_error_view.dart';
 import 'package:live_market_pulse/features/market/presentation/widgets/market_shimmer_list.dart';
 import 'package:material_ui/material_ui.dart';
 
